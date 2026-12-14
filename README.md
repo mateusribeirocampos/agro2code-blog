@@ -4,6 +4,11 @@
 
 Production URL: https://mateusribeirocampos.github.io/agro2code-blog/
 
+## Requirements
+
+- Node.js 22.23.4 or newer (required by Astro 7). CI and deploy use Node.js 24.
+- `npm ci` to install dependencies.
+
 ## Current architecture
 
 - Static site built with Astro
