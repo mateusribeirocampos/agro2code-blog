@@ -1,5 +1,6 @@
 import { glob } from 'astro/loaders';
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 
 const supportedLanguages = ['en', 'pt'] as const;
 
@@ -25,7 +26,7 @@ const blogColection = defineCollection({
 		.superRefine((data, ctx) => {
 			if (data.portfolioFeatured && !data.portfolioSummary) {
 				ctx.addIssue({
-					code: z.ZodIssueCode.custom,
+					code: 'custom',
 					message: 'portfolioSummary is required when portfolioFeatured is true.',
 					path: ['portfolioSummary'],
 				});
